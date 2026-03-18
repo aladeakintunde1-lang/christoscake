@@ -5,12 +5,12 @@ let aiInstance: GoogleGenAI | null = null;
 
 const getAi = () => {
   if (!aiInstance) {
-    // We use these specific strings so Vite's 'define' can replace them at build time
-    const apiKey = process.env.GEMINI_API_KEY || import.meta.env.VITE_GEMINI_API_KEY;
+    // Use Vite's import.meta.env for frontend environment variables
+    const apiKey = import.meta.env.VITE_GEMINI_API_KEY;
                    
     if (!apiKey) {
-      console.error("GEMINI_API_KEY is not defined. Please ensure it is set in your environment variables (Vercel/Local).");
-      throw new Error("GEMINI_API_KEY is missing");
+      console.error("VITE_GEMINI_API_KEY is not defined. Please ensure it is set in your .env file and restart the dev server.");
+      throw new Error("VITE_GEMINI_API_KEY is missing");
     }
     aiInstance = new GoogleGenAI({ apiKey });
   }
